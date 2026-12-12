@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { addSeats, createEvent, deleteEvent, listEvents, searchEvents, updateEvent } from "../controllers/eventController";
+import { bookEvent } from "../controllers/bookingController";
+import { adminOnly, protect } from "../middleware/authMiddleware";
+const router = Router();
+router.get("/", listEvents);
+router.get("/search", searchEvents);
+router.post("/", protect, adminOnly, createEvent);
+router.put("/:id", protect, adminOnly, updateEvent);
+router.delete("/:id", protect, adminOnly, deleteEvent);
+router.post("/:id/add-seats", protect, adminOnly, addSeats);
+router.post("/:id/book", protect, bookEvent);
+export default router;
